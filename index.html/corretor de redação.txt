@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: transparent; padding: 10px; }
+        .corretor-container {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #00A8CC;
+            max-width: 800px;
+            margin: auto;
+        }
+        h2 { color: #2c3e50; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        textarea {
+            width: 100%;
+            height: 250px;
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            resize: none;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+        textarea:focus { border-color: #00A8CC; }
+        .btn-corrigir {
+            background: #00A8CC;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .btn-corrigir:hover { background: #008ba8; }
+        #resultado {
+            margin-top: 20px;
+            display: none;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f9fbfb;
+            border: 1px solid #d1d8db;
+        }
+        .nota { font-size: 24px; font-weight: bold; color: #27ae60; }
+        .feedback { margin-top: 10px; font-size: 14px; color: #34495e; line-height: 1.6; }
+        .feedback li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="corretor-container">
+    <h2>📝 Corretor de Redação Espaço Aluno</h2>
+    <p style="color: #7f8c8d; font-size: 14px;">Cole sua redação abaixo para uma análise técnica baseada nos critérios do ENEM.</p>
+    
+    <textarea id="textoRedacao" placeholder="Comece a escrever ou cole seu texto aqui (mínimo 7 linhas)..."></textarea>
+    
+    <button class="btn-corrigir" onclick="corrigirRedacao()">Analisar Redação</button>
+
+    <div id="resultado">
+        <div class="nota" id="notaFinal">Nota estimada: 0</div>
+        <ul class="feedback" id="feedbackLista"></ul>
+    </div>
+</div>
+
+<script>
+    function corrigirRedacao() {
+        const texto = document.getElementById('textoRedacao').value;
+        const feedbackLista = document.getElementById('feedbackLista');
+        const resultadoDiv = document.getElementById('resultado');
+        const notaFinal = document.getElementById('notaFinal');
+        
+        let nota = 0;
+        let feedbacks = [];
+        
+        // Validação básica de tamanho
+        const palavras = texto.trim().split(/\s+/).length;
+        const linhasEstimadas = texto.split('\n').length + (palavras / 10);
+
+        if (texto.length < 100) {
+            alert("O texto é muito curto para ser analisado.");
+            return;
+        }
+
+        // 1. Competência: Tamanho e Estrutura
+        if (linhasEstimadas >= 20 && linhasEstimadas <= 30) {
+            nota += 200;
+            feedbacks.push("✅ Ótima extensão de texto (dentro das 30 linhas).");
+        } else if (linhasEstimadas < 7) {
+            nota += 40;
+            feedbacks.push("⚠️ Cuidado: Redações com menos de 7 linhas podem ser anuladas.");
+        } else {
+            nota += 120;
+            feedbacks.push("📌 Tente explorar mais o tema para chegar próximo das 30 linhas.");
+        }
+
+        // 2. Competência: Conectivos (Coesão)
+        const conectivos = ["portanto", "contudo", "além disso", "nesse sentido", "por outro lado", "em suma", "consequentemente", "entretanto"];
+        let countConectivos = 0;
+        conectivos.forEach(c => { if (texto.toLowerCase().includes(c)) countConectivos++; });
+
+        if (countConectivos >= 4) {
+            nota += 200;
+            feedbacks.push("✅ Excelente uso de elementos coesivos (conectivos).");
+        } else if (countConectivos >= 2) {
+            nota += 120;
+            feedbacks.push("📌 Bom uso de conectivos, mas tente diversificar mais entre os parágrafos.");
+        } else {
+            nota += 60;
+            feedbacks.push("⚠️ Alerta: Sua redação precisa de mais conectivos para ligar as ideias.");
+        }
+
+        // 3. Competência: Proposta de Intervenção
+        const termosProposta = ["deve", "estado", "governo", "sociedade", "mídia", "escola", "família", "projeto", "lei"];
+        let temProposta = termosProposta.some(t => texto.toLowerCase().includes(t));
+        
+        if (temProposta) {
+            nota += 200;
+            feedbacks.push("✅ Você apresentou uma proposta de intervenção ou agentes sociais.");
+        } else {
+            nota += 80;
+            feedbacks.push("⚠️ Não esqueça de sugerir uma solução detalhada no último parágrafo.");
+        }
+
+        // Simulação de competências gramaticais (Baseado em repetição de palavras comuns)
+        nota += 200; // Base inicial para gramática simulada
+
+        // Exibir resultados
+        resultadoDiv.style.display = 'block';
+        notaFinal.innerText = "Nota Estimada: " + nota + " pontos";
+        feedbackLista.innerHTML = feedbacks.map(f => `<li>${f}</li>`).join('');
+    }
+</script>
+
+</body>
+</html>

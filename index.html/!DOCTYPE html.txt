@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; background: transparent; margin: 0; }
+        
+        .countdown-container {
+            background: #2c3e50; /* Cor escura moderna */
+            color: white;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            border-bottom: 5px solid #00A8CC; /* Azul Turquesa do seu Logo */
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .countdown-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        .time-segment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+            color: #00A8CC;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            margin-top: 5px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 480px) {
+            .number { font-size: 1.8rem; min-width: 45px; }
+            .countdown-container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="countdown-container">
+    <div class="countdown-title">⏳ Contagem Regressiva ENEM 2026</div>
+    <div class="timer" id="timer">
+        <div class="time-segment">
+            <div class="number" id="days">00</div>
+            <div class="label">Dias</div>
+        </div>
+        <div class="time-segment">
+            <div class="number" id="hours">00</div>
+            <div class="label">Horas</div>
+        </div>
+        <div class="time-segment">
+            <div class="number" id="minutes">00</div>
+            <div class="label">Mins</div>
+        </div>
+        <div class="time-segment">
+            <div class="number" id="seconds">00</div>
+            <div class="label">Segs</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Define a data do ENEM 2026
+    const countDownDate = new Date("Nov 1, 2026 13:00:00").getTime();
+
+    const x = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = countDownDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML = days;
+        document.getElementById("hours").innerHTML = hours;
+        document.getElementById("minutes").innerHTML = minutes;
+        document.getElementById("seconds").innerHTML = seconds;
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("timer").innerHTML = "É HOJE! BOA PROVA!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>

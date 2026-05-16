@@ -1,0 +1,73 @@
+const CACHE_NAME = 'espaco-aluno-cache-v1';
+
+// Arquivos principais do app que serão guardados na memória do celular
+const ASSETS_TO_CACHE = [
+  './',
+  './index.html',
+  './quiz.html',
+  './manifest.json'
+];
+
+// 1. Evento de Instalação: Salva as páginas principais no cache do aparelho
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      console.log('Arquivos de estrutura guardados no cache com sucesso!');
+      return cache.addAll(ASSETS_TO_CACHE);
+    })
+  );
+  // Força o Service Worker a se tornar ativo imediatamente
+  self.skipWaiting();
+});
+
+// 2. Evento de Ativação: Limpa caches antigos se você atualizar o app no futuro
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cache) => {
+          if (cache !== CACHE_NAME) {
+            console.log('Limpando cache antigo:', cache);
+            return caches.delete(cache);
+          }
+        })
+      );
+    })
+  );
+  self.clients.claim();
+});
+
+// 3. Evento de Busca (Fetch): Gerencia o funcionamento offline
+self.addEventListener('fetch', (event) => {
+  // Ignora requisições que não sejam do tipo GET (como envios de formulários)
+  if (event.request.method !== 'GET') return;
+
+  event.respondWith(
+    // Tenta buscar o conteúdo atualizado na internet primeiro
+    fetch(event.request)
+      .then((response) => {
+        // Se encontrar a rede, abre o cache e salva uma cópia atualizada da página
+        if (response && response.status === 200 && response.type === 'basic') {
+          const responseToCache = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
+        }
+        return response;
+      })
+      .catch(() => {
+        // Se a internet falhar (offline), ele busca a página direto na memória do celular
+        return caches.match(event.request).then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+          // Caso o aluno tente abrir algo que não foi cacheado e está sem rede
+          return new Response('Você está offline e este conteúdo ainda não foi baixado.', {
+            status: 503,
+            statusText: 'Service Unavailable',
+            headers: new Headers({ 'Content-Type': 'text/plain; charset=utf-8' })
+          });
+        });
+      })
+  );
+});

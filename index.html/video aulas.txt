@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: transparent; margin: 0; padding: 10px; }
+        
+        .grid-canais { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+        }
+
+        .card-estudo {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-estudo:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #00A8CC;
+        }
+
+        .img-capa {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Cores Personalizadas para os Canais */
+        .ferretto { background: linear-gradient(135deg, #004a99, #002d5c); } /* Matemática/Exatas */
+        .biologiatotal { background: linear-gradient(135deg, #2ecc71, #27ae60); } /* Natureza */
+        .descomplica { background: linear-gradient(135deg, #00e676, #00c853); } /* Geral/Redação */
+        .debcocenza { background: linear-gradient(135deg, #9b59b6, #8e44ad); } /* Humanas */
+
+        .info { padding: 15px; text-align: center; flex-grow: 1; }
+        .info h3 { margin: 0; color: #2c3e50; font-size: 1.1rem; }
+        .info p { font-size: 0.8rem; color: #7f8c8d; margin-top: 5px; line-height: 1.4; }
+
+        .btn-assistir {
+            margin-top: 15px;
+            background: #FF0000;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="grid-canais">
+    
+    <a href="https://www.youtube.com/@ProfessorFerretto/search?query=enem" target="_blank" class="card-estudo">
+        <div class="img-capa ferretto">➕</div>
+        <div class="info">
+            <h3>Professor Ferretto</h3>
+            <p>O maior canal de Matemática e Exatas do Brasil para o ENEM.</p>
+            <div class="btn-assistir">VER AULAS ENEM</div>
+        </div>
+    </a>
+
+    <a href="https://www.youtube.com/@paulojubilut/search?query=enem" target="_blank" class="card-estudo">
+        <div class="img-capa biologiatotal">🔬</div>
+        <div class="info">
+            <h3>Biologia Total</h3>
+            <p>Tudo sobre Biologia e Ciências da Natureza com o Prof. Jubilut.</p>
+            <div class="btn-assistir">VER AULAS ENEM</div>
+        </div>
+    </a>
+
+    <a href="https://www.youtube.com/@descomplica/search?query=redação+enem" target="_blank" class="card-estudo">
+        <div class="img-capa descomplica">✍️</div>
+        <div class="info">
+            <h3>Descomplica</h3>
+            <p>Foco total em Redação nota 1000 e revisões gerais.</p>
+            <div class="btn-assistir">VER AULAS ENEM</div>
+        </div>
+    </a>
+
+    <a href="https://www.youtube.com/@DeboraAladim/search?query=enem" target="_blank" class="card-estudo">
+        <div class="img-capa debcocenza">📜</div>
+        <div class="info">
+            <h3>Débora Aladim</h3>
+            <p>Melhores dicas de História e métodos de estudo para o ENEM.</p>
+            <div class="btn-assistir">VER AULAS ENEM</div>
+        </div>
+    </a>
+
+</div>
+
+</body>
+</html>

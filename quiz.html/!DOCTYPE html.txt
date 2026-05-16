@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado ENEM - Espaço Aluno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #1e3a8a;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .question {
+            display: none; /* Esconde as perguntas para mostrar uma por uma */
+        }
+
+        .question.active {
+            display: block; /* Mostra apenas a pergunta ativa */
+        }
+
+        .num-questao {
+            font-size: 0.9rem;
+            color: #2563eb;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .texto-questao {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .option-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .option-item:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        /* Classes para feedback de Certo ou Errado */
+        .option-item.correct {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option-item.wrong {
+            background: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d;
+        }
+
+        .disabled {
+            pointer-events: none; /* Bloqueia cliques após responder */
+        }
+
+        .explanation {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .explanation.visible {
+            display: block;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #166534;
+            margin-bottom: 5px;
+        }
+
+        .btn-nav {
+            display: block;
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-nav:hover {
+            background: #1d4ed8;
+        }
+
+        #resultado-final {
+            text-align: center;
+            display: none;
+        }
+
+        #resultado-final h2 {
+            color: #1e3a8a;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #22c55e;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1><i class="fas fa-graduation-cap"></i> Simulado Preparatório ENEM</h1>
+
+    <div class="question active" id="q1">
+        <div class="num-questao">Questão 1 de 3</div>
+        <div class="texto-questao">Em um anúncio publicitário sobre a importância da vacinação, o texto diz: "Vacinar é um ato de amor e proteção. Não deixe quem você ama desprotegido. Procure o posto de saúde mais próximo". O uso de verbos no imperativo ("Não deixe", "Procure") e o apelo emocional evidenciam que a função da linguagem predominante nesse texto é a:</div>
+        
+        <ul class="options-list">
+            <li class="option-item" onclick="verificarResposta(this, true, 'q1')">Função conativa ou apelativa, pois o objetivo principal é influenciar o comportamento do leitor, persuadindo-o a tomar uma atitude.</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q1')">Função fática, pois o texto busca apenas testar o canal de comunicação e garantir que a mensagem está sendo transmitida.</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q1')">Função metalinguística, visto que o código é utilizado para explicar o próprio código ou a definição de vacina.</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q1')">Função emotiva ou expressiva, porque a mensagem está centrada puramente nas opiniões e sentimentos do emissor.</li>
+        </ul>
+
+        <div class="explanation">
+            <div class="explanation-title"><i class="fas fa-lightbulb"></i> Gabarito Comentado:</div>
+            Os verbos no imperativo e o foco direto no receptor são as características mais marcantes da intenção de persuadir, convencer ou mover o leitor a realizar uma ação (neste caso, ir se vacinar).
+        </div>
+        <button class="btn-nav" onclick="proximaQuestao('q1', 'q2')" style="display:none;">Próxima Questão <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <div class="question" id="q2">
+        <div class="num-questao">Questão 2 de 3</div>
+        <div class="texto-questao">Durante o período da Revolução Industrial na Inglaterra, o processo de cercamento dos campos (enclosure acts) provocou uma transformação drástica na estrutura agrária e social. Essa medida política teve como consequência direta:</div>
+        
+        <ul class="options-list">
+            <li class="option-item" onclick="verificarResposta(this, true, 'q2')">O êxodo rural massivo e a consequente disponibilidade de mão de obra barata para as indústrias nascentes nas cidades.</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q2')">O fortalecimento da agricultura familiar e a distribuição igualitária de terras entre os pequenos produtores.</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q2')">O declínio do comércio internacional de lã devido à priorização da produção urbana de bens de consumo duráveis.</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q2')">A descentralização das indústrias, que passaram a ser instaladas prioritariamente nas zonas rurais.</li>
+        </ul>
+
+        <div class="explanation">
+            <div class="explanation-title"><i class="fas fa-lightbulb"></i> Gabarito Comentado:</div>
+            Ao perderem o acesso e o direito de uso das antigas terras comunais, os camponeses ingleses foram forçados a migrar em massa para os centros urbanos, tornando-se a mão de obra operária das primeiras fábricas.
+        </div>
+        <button class="btn-nav" onclick="proximaQuestao('q2', 'q3')" style="display:none;">Próxima Questão <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <div class="question" id="q3">
+        <div class="num-questao">Questão 3 de 3</div>
+        <div class="texto-questao">Um vazamento constante em uma torneira desperdiça exatamente 20 litros de água por hora. Se o vazamento não for consertado, a função matemática que expressa o volume de água desperdiçado V (em litros) em função do tempo t (medido em DIAS) é:</div>
+        
+        <ul class="options-list">
+            <li class="option-item" onclick="verificarResposta(this, true, 'q3')">V(t) = 480t</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q3')">V(t) = 20t</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q3')">V(t) = 240t</li>
+            <li class="option-item" onclick="verificarResposta(this, false, 'q3')">V(t) = 120t</li>
+        </ul>
+
+        <div class="explanation">
+            <div class="explanation-title"><i class="fas fa-lightbulb"></i> Gabarito Comentado:</div>
+            Como um dia completo possui 24 horas, o desperdício diário acumulado corresponde a 20 litros x 24 horas = 480 litros por dia. Multiplicando pelo total de dias (t), chegamos à função ideal: V(t) = 480t.
+        </div>
+        <button class="btn-nav" onclick="mostrarResultado()" style="display:none;">Finalizar Simulado <i class="fas fa-check"></i></button>
+    </div>
+
+    <div id="resultado-final">
+        <h2><i class="fas fa-trophy" style="color: #d4af37;"></i> Simulado Concluído!</h2>
+        <p>Você finalizou o teste preparatório. Veja o seu desempenho:</p>
+        <div class="score" id="nota-final">0 / 3</div>
+        <p id="mensagem-feedback">Bom esforço! Continue revisando os materiais do portal.</p>
+        <button class="btn-nav" onclick="window.location.reload()">Refazer Simulado</button>
+    </div>
+</div>
+
+<script>
+    let acertos = 0;
+
+    function verificarResposta(elementoSelecionado, eCorreto, idQuestao) {
+        const questaoContainer = document.getElementById(idQuestao);
+        const alternativas = questaoContainer.querySelectorAll('.option-item');
+        const caixaExplicacao = questaoContainer.querySelector('.explanation');
+        const botaoAvancar = questaoContainer.querySelector('.btn-nav');
+
+        // Bloqueia cliques nas outras alternativas da mesma questão
+        alternativas.forEach(item => {
+            item.classList.add('disabled');
+            // Se o item for o correto de verdade, pinta de verde para mostrar o gabarito
+            if (item.getAttribute('onclick').includes('true')) {
+                item.classList.add('correct');
+            }
+        });
+
+        // Se o aluno errou, pinta a dele de vermelho
+        if (eCorreto) {
+            acertos++;
+        } else {
+            elementoSelecionado.classList.add('wrong');
+        }
+
+        // Mostra a explicação e o botão para passar de fase
+        caixaExplicacao.classList.add('visible');
+        botaoAvancar.style.display = 'block';
+    }
+
+    function proximaQuestao(idAtual, idProxima) {
+        document.getElementById(idAtual).classList.remove('active');
+        document.getElementById(idProxima).classList.add('active');
+    }
+
+    function mostrarResultado() {
+        document.getElementById('q3').classList.remove('active');
+        document.getElementById('resultado-final').style.display = 'block';
+        
+        const campoNota = document.getElementById('nota-final');
+        const campoMensagem = document.getElementById('mensagem-feedback');
+        
+        campoNota.innerHTML = `${acertos} / 3`;
+
+        if (acertos === 3) {
+            campoMensagem.innerHTML = "Excelente! Você gabaritou o simulado. Foco total na nota mil! 🚀";
+            campoNota.style.color = "#22c55e";
+        } else if (acertos === 2) {
+            campoMensagem.innerHTML = "Muito bom! Você demonstrou ótimo domínio, revise os pequenos detalhes. ✨";
+            campoNota.style.color = "#3b82f6";
+        } else {
+            campoMensagem.innerHTML = "Valeu a tentativa! Use as apostilas e materiais do Espaço Aluno para reforçar esses pontos. 💪";
+            campoNota.style.color = "#f59e0b";
+        }
+    }
+</script>
+
+</body>
+</html>
